@@ -1,0 +1,49 @@
+import discord
+import random
+
+from discord.ext import commands 
+
+from bot_logic import gen_pass 
+
+intents = discord.Intents.default()
+intents.message_content = True 
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'{bot.user} olarak giriş yaptık!') 
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Merhaba {bot.user}! Ben bir Discord sohbet botuyum!')
+@bot.command()
+async def pasw(ctx, uzunluk: int = 10): # 7. Kullanıcı sayı
+    await ctx.send(f'Oluşturulan şifre: {gen_pass(uzunluk)}')
+
+@bot.command()
+async def rastgele(ctx):
+    value = random.randint(1, 6)
+    await ctx.send(value)
+
+
+a = 'images/randomcodingmemesidk1.png','images/randomcodingmemesidk2.png','images/randomcodingmemesidk3.png'
+
+
+@bot.command()
+async def mem(ctx):
+    with open(a[random.randint(0,2)], 'rb') as f:
+        
+        picture = discord.File(f)
+    await ctx.send(file=picture)
+
+@bot.command()
+async def kirliliğeçözümönerisi(ctx):
+    await ctx.send(f'Kirliliği azaltmanın en etkili yolu, atığı ve emisyonu kaynağında kesmek; bunun için atık ayrıştırma, yenilenebilir enerjiye geçiş, atık su arıtımı ve toplu taşıma gibi adımları bireysel ve kurumsal ölçekte birlikte uygulamaktır. ')
+
+
+
+
+
+
+bot.run("YOURBOTTOKEN") 
